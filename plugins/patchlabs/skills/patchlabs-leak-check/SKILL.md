@@ -80,7 +80,7 @@ finding is intended.
 - Show the full migration and a one-line effect per statement ("signed-in users will now see only their own
   profile; the public profile page will stop showing emails"). Name anything in the app that may break, and grep the
   app code for queries on the affected tables to check.
-- Ask the user to approve before writing the file. They apply it (`supabase db push` or the SQL editor); you do not.
+- Ask the user to approve before writing the file. They apply it (`supabase db push --remote` on Supabase CLI 3, plain `supabase db push` on CLI 2, or the SQL editor); you do not.
 - For a leaked key (PL-009, PL-010): removing it from the code is not enough. Tell the user to rotate the key in
   the provider dashboard first, then remove it, and that it stays in git history.
 

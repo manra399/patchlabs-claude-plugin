@@ -1,6 +1,6 @@
 ---
 name: patchlabs-leak-check
-description: Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain English, and draft a fix migration for the user to approve. Use when the user asks whether their app leaks data, asks to check RLS or Supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations folder and asks about security.
+description: Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain English, and draft a fix migration for the user to approve. Use when the user asks whether their app leaks data, asks to check RLS or Supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations or supabase/schemas folder and asks about security.
 ---
 
 # PatchLabs leak check
@@ -75,7 +75,11 @@ finding is intended.
 ## 3. Fix, with approval
 
 - Write fixes as a new migration file, `supabase/migrations/<UTC timestamp>_patchlabs_fix.sql`, never by editing old
-  migrations, and never by running SQL against the user's database yourself.
+  migrations, and never by running SQL against the user's database yourself. In a monorepo, use the
+  `supabase/migrations` folder the project already has (for example `apps/web/supabase/migrations`). If the project
+  uses declarative schemas (`supabase/schemas` and no migrations), add the fix as a last schema file,
+  `supabase/schemas/zz_patchlabs_leak_fix.sql`, and tell the user to run `supabase db diff -f patchlabs_leak_fix`
+  to generate the migration from it.
 - Use the patterns in `references/fixes.md`. Keep each change minimal and comment which finding it fixes.
 - Show the full migration and a one-line effect per statement ("signed-in users will now see only their own
   profile; the public profile page will stop showing emails"). Name anything in the app that may break, and grep the

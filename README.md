@@ -20,7 +20,7 @@ In Claude Code:
 /plugin install patchlabs@patchlabs
 ```
 
-Then ask, in a repo with a `supabase/migrations` folder:
+Then ask, in a repo with a `supabase/migrations` folder (at the root or in a subfolder) or declarative schemas in `supabase/schemas`:
 
 > Does this app leak user data?
 

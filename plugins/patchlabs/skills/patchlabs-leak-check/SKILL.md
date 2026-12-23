@@ -1,6 +1,17 @@
 ---
 name: patchlabs-leak-check
-description: Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain English, and draft a fix migration for the user to approve. Use when the user asks whether their app leaks data, asks to check RLS or Supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations or supabase/schemas folder and asks about security.
+description: Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain English, and draft a fix migration for the user to approve. Use when the user asks whether their app leaks data, asks to check RLS or Supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations or supabase/schemas folder and asks about security. Trigger with "does my app leak data", "check my RLS", "is my Lovable app secure", "Supabase security check".
+allowed-tools: Bash, Read, Grep, Glob, Write, Edit
+version: 0.2.0
+author: PatchLabs <manraj@patchlabs.dev>
+license: Apache-2.0
+compatibility: Designed for Claude Code; the MCP tools need the patchlabs MCP server (https://api.patchlabs.dev/mcp/public)
+tags:
+- security
+- supabase
+- rls
+- lovable
+- data-leak
 ---
 
 # PatchLabs leak check
@@ -18,9 +29,12 @@ Use the first that fits:
 | The repo is open in this session (private or public) | `patchlabs scan . --json` (CLI, see below). Nothing leaves the machine except package names sent to OSV; add `--offline` if the user wants none. |
 | The user names a public GitHub repo that is not checked out | the `rls_check` tool of the `patchlabs` MCP server, with `repo` set to `owner/name` |
 | The user gives a live URL | `headers_check` (MCP) or `patchlabs headers <url>` (CLI) |
+| The user asks whether a public repo's Vite dev server is exposed (CVE-2026-140097) | `vite_check` (MCP) with `repo` set to `owner/name` |
 
-The CLI covers more than the MCP tool: SQL policies (PL-001 to PL-008, PL-014) plus keys in client code (PL-010),
-Claude Code settings secrets (PL-009), edge functions, webhooks, Firebase rules and dependencies (PL-017 to PL-026).
+The CLI covers more than the MCP tool: the same SQL policy checks as `rls_check` (PL-001 to PL-008, PL-014, PL-038,
+PL-041, PL-045, PL-047, PL-049) plus keys in client code (PL-010), Claude Code settings secrets (PL-009), edge
+functions, webhooks, Firebase rules and dependencies (PL-017 to PL-026), API routes with no sign-in check (PL-043),
+GitHub Actions secrets (PL-044) and an open Vite dev server (PL-048).
 Prefer it whenever the code is local.
 
 Run it with this one command, which uses whichever runner is present and installs nothing globally (the CLI is

@@ -9,7 +9,7 @@ It bundles two things:
   for a repo on your machine, the PatchLabs MCP server for a public repo or a live site), how to explain findings
   without overstating them, how to write the fix as a new migration you approve, and to re-scan afterwards.
 - **MCP server `patchlabs`** at `https://api.patchlabs.dev/mcp/public` (no key): `rls_check`, `headers_check`,
-  `start_check`, `get_check`.
+  `vite_check`, `start_check`, `get_check`.
 
 ## Install
 
@@ -27,6 +27,13 @@ Then ask, in a repo with a `supabase/migrations` folder (at the root or in a sub
 or, for any public repo:
 
 > Run a PatchLabs RLS check on manra399/patchlabs-demo-app
+
+Using only the skill (for example from another marketplace that mirrors the skill without `.mcp.json`)? Add the
+MCP server yourself, no key needed:
+
+```
+claude mcp add --transport http patchlabs https://api.patchlabs.dev/mcp/public
+```
 
 The local scan needs Python 3.9+ and `uvx` (or `pipx`); nothing else is installed.
 

@@ -10,7 +10,7 @@
       "name": "patchlabs",
       "source": "./plugins/patchlabs",
       "description": "Leak check for Supabase / Lovable apps: a skill that runs the free PatchLabs checks, explains each finding in plain English and writes a fix migration for you to approve, plus the PatchLabs MCP server.",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "category": "security",
       "homepage": "https://patchlabs.dev/docs/claude-plugin",
       "keywords": ["security", "supabase", "rls", "lovable", "data-leak"]

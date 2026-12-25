@@ -182,6 +182,21 @@ create policy "Admins read leads"
 
 Enabling RLS with no policies locks everyone out (PL-003). Always add the policies in the same migration.
 
+## PL-012: strangers can change or delete other people's rows
+
+The update or delete policy only asks whether someone is signed in. Scope both writes to the row's owner. If the table is
+shared by a team, check membership of that team instead; ask the user which one it is.
+
+```sql
+-- PL-012
+drop policy "Signed-in users can update posts" on public.posts;
+drop policy "Signed-in users can delete posts" on public.posts;
+create policy "Authors update own posts" on public.posts for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "Authors delete own posts" on public.posts for delete to authenticated
+  using ((select auth.uid()) = user_id);
+```
+
 ## PL-014: view skips row level security
 
 A view without `security_invoker` runs as its owner and returns rows the caller's RLS would hide. Needs Postgres 15

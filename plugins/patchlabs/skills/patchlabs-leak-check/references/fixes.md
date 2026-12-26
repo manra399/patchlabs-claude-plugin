@@ -208,6 +208,14 @@ alter view public.order_summaries set (security_invoker = true);
 revoke select on public.order_summaries from anon;
 ```
 
+If the finding says the view is also writable, anyone named in it can change or delete the table's rows through the view,
+because Supabase's long-standing default grants include writes. `security_invoker` closes that too. If the view is public on
+purpose, keep the reads and remove the writes:
+
+```sql
+revoke insert, update, delete on public.public_profiles from anon, authenticated;
+```
+
 Materialized views have no RLS at all: revoke `select` from `anon` and `authenticated` and serve them through a
 function that checks the caller, or move them out of `public`. Intended when: a public aggregate with no personal
 data (counts, totals). Ask.

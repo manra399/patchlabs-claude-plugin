@@ -174,7 +174,7 @@ owner to commit one file to prove ownership. Use `start_check` only when the use
 ## Safety Justification
 
 Bash is limited to the exact scanner commands in step 1: `patchlabs scan` / `patchlabs headers`, `uvx` and `pipx run`
-of patchlabs-cli pinned to commit `ffc6065ce0f6`, a clone of that public repo into `/tmp/patchlabs-cli-b283174` with a checkout of
+of patchlabs-cli pinned to commit `b283174413c7`, a clone of that public repo into `/tmp/patchlabs-cli-b283174` with a checkout of
 the same commit, `python3 -m patchlabs_cli` from that folder, and `command -v` to see which runner exists. It never
 runs SQL, never deploys and never installs anything globally. Write is used only for the one fix migration, after
 the user approves its full text. No WebFetch or WebSearch: remote checks go through the PatchLabs MCP tools, which
